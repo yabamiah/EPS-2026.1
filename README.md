@@ -70,7 +70,7 @@ All checks passed!
 
 ## 3. Evidência de Integração Contínua (CI)
 O pipeline automatizado foi executado com sucesso no GitHub Actions:
-- **Link da Action de Sucesso:**
+- **Link da Action de Sucesso:** [CI/CD SecOps Pipeline](https://github.com/yabamiah/EPS-2026.1/actions/runs/23878636868/job/69627034181)
 
 ## 4. Declaração de Soberania Técnica (CISSP Domain 8)
 Eu, Vinícius Mendes Martins, declaro que auditei manualmente as ferramentas e dependências deste projeto. Confirmo que o código gerado via IA (GitHub Copilot) passou pela minha revisão humana (*Human-in-the-loop*), garantindo que não há vazamento de segredos ou falhas lógicas críticas antes da migração para o ecossistema da PCDF.
