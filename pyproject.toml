@@ -1,0 +1,25 @@
+[project]
+name = "eps-2026-1"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "yabamiah",email = "viniciusmendes1019@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+]
+
+[tool.poetry]
+packages = [{include = "eps_2026_1", from = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "bandit (>=1.9.4,<2.0.0)",
+    "safety (>=3.7.0,<4.0.0)",
+    "ruff (>=0.15.8,<0.16.0)"
+]
