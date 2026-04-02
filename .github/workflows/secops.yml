@@ -1,0 +1,40 @@
+name: CI/CD SecOps Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  audit-and-quality:
+    name: Auditoria, Qualidade e Testes
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar o Poetry
+        uses: snok/install-poetry@v1
+        with:
+          virtualenvs-create: true
+          virtualenvs-in-project: true
+          installer-parallel: true
+
+      - name: Instalar dependências do projeto
+        run: poetry install --no-interaction
+
+      - name: 2.3. Qualidade e Conformidade (Ruff)
+        run: poetry run ruff check .
+
+      - name: 2.1. Auditoria Estática (Bandit)
+        run: poetry run bandit -r src/
+
+      - name: 2.2. Verificação de Dependências (Safety)
+        run: poetry run safety check
