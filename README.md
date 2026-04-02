@@ -77,3 +77,8 @@ Eu, Vinícius Mendes Martins, declaro que auditei manualmente as ferramentas e d
 
 
 Data de Entrega: 01/04/2026
+
+**Observações**:
+- Um ação que acho importante se ter em um projeto para garantir a qualidade, seria o Pytest-Cov, para gerar um relatório de cobertura (coverage) e configurar para falhar o CI caso a cobertura de testes cair abaixo de um limite.
+- Outra ação que poderia ajudar, seria adicionar o Mypy para análise estática, onde ele vai escanear seu código e impedir que você passe uma string para uma função que esperava um inteiro, evitando bugs lógicos em tempo de execução.
+- E o mais importante, Pre-commit Hooks, ele intercepta o seu comando git commit no seu terminal local e roda o Ruff e o Bandit automaticamente. Se houver erro, o commit é cancelado antes mesmo de ir para o GitHub, economizando tempo.
